@@ -1,115 +1,174 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:">
-<title>CyberForge | Student Enrollment Gateway</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'; img-src data:">
+<title>CyberForge | Month 02 Enrollment</title>
 <style>
-:root{color-scheme:dark;--bg:#100c15;--panel:#1a1422;--line:#3b2d46;--muted:#bcb1c7;--accent:#d1a6ff;--button:#793de0}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;padding:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#39214e 0%,var(--bg) 62%);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fbf6ff}
-main{width:min(100%,520px);border:1px solid var(--line);background:var(--panel);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px #0007}
-header{padding:28px 30px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
-.mark{width:44px;height:44px;border:1px solid #9c65df;background:#392650;display:grid;place-items:center;flex-shrink:0;border-radius:13px;color:#e1c6ff;font-size:20px;font-weight:800;letter-spacing:-2px;padding-right:2px}
-.brand{font-size:23px;line-height:1.1;font-weight:750;letter-spacing:-.8px}
-.brand span{color:var(--accent)}
-.tagline{color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
-.content{padding:28px 30px 30px}
-.eyebrow{font-size:12px;font-weight:650;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
-h1{font-size:30px;line-height:1.17;letter-spacing:-1px;margin:12px 0 12px}
-p{margin:0 0 18px;color:var(--muted)}
-.choice{padding:14px 16px;border:1px solid #624089;border-radius:11px;background:#281d38;margin-bottom:19px}
-.choice small{color:var(--muted);display:block}
-.choice strong{display:block;color:#e1c9ff;margin-top:3px}
-.choice.withdraw{border-color:#854052;background:#34202a}
-.choice.withdraw strong{color:#ffd1dc}
-.button{display:block;width:100%;text-align:center;border-radius:10px;padding:15px 14px;background:var(--button);color:white;text-decoration:none;border:1px solid transparent;font:650 15px/1.4 system-ui,sans-serif;cursor:pointer}
-.button:hover{filter:brightness(1.12)}
-.button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.button.secondary{background:transparent;border-color:#654a81;color:#e2ceff;margin-top:10px}
-details{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;color:var(--muted);font-size:13px}
-summary{cursor:pointer;color:#e3d7ef;font-weight:650}
-details p{margin:12px 0;color:var(--muted)}
-input{width:100%;padding:12px;border-radius:9px;border:1px solid #655073;background:#130f19;color:#e7dcf5;font:12px/1.4 ui-monospace,monospace}
-#copyStatus{min-height:20px;margin:8px 0 0;color:#c7b2ef;font-size:12px}
-footer{border-top:1px solid var(--line);padding:17px 24px;color:var(--muted);font-size:12px;text-align:center}
-[hidden]{display:none!important}
-@media(max-width:480px){body{padding:14px}header{padding:22px}.content{padding:24px 22px}h1{font-size:26px}}
+:root{color-scheme:dark;--bg:#100b16;--panel:#1a1223;--line:#402c54;--muted:#c2b7ce;--accent:#d5b4ff;--purple:#8b46db;--danger:#ffb4c3;--green:#a9ebcc}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding:24px 14px;background:radial-gradient(ellipse at 50% 0%,#382047 0%,var(--bg) 55%);color:#fbf7ff;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:630px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 28px 65px #0006}
+header{padding:26px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
+.mark{width:46px;height:46px;flex-shrink:0;border:1px solid #a273dd;border-radius:12px;display:grid;place-items:center;background:#38264f;color:#e8d4ff;font-weight:800;letter-spacing:-2px;font-size:21px}
+.brand{font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.9px}.brand span{color:var(--accent)}.tagline{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.content{padding:28px}
+.kicker{font-size:12px;letter-spacing:1.1px;font-weight:650;color:var(--accent);text-transform:uppercase}
+h1{font-size:28px;line-height:1.2;margin:12px 0 9px;letter-spacing:-.7px}h2{font-size:20px;margin:22px 0 7px;letter-spacing:-.2px}h3{font-size:15px;margin:0 0 8px}
+p{margin:8px 0 15px;color:var(--muted)}li{margin:7px 0;color:#eadce9}ul{padding-left:21px}
+.field{display:block;margin:18px 0 7px;font-weight:650;font-size:14px}
+input:not([type=checkbox]),select,textarea{width:100%;font:inherit;font-size:15px;background:#130f19;color:#fbf7ff;border:1px solid var(--line);border-radius:10px;padding:13px}
+input[readonly]{color:#c4b7ce;background:#201729}textarea{resize:vertical;min-height:116px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.notice{padding:16px;border:1px solid #63428d;background:#281b38;border-radius:11px;margin:20px 0}
+.warning{background:#34202a;border-color:#90576e}.warning h3{color:var(--danger)}
+.check{display:flex;gap:11px;align-items:flex-start;margin:22px 0 8px}.check input{flex-shrink:0;width:19px;height:19px;accent-color:var(--purple);margin:4px 0}
+button{display:block;width:100%;margin:12px 0 0;padding:14px 16px;background:#7939cf;color:white;font:700 15px/1.35 system-ui,sans-serif;cursor:pointer;border:1px solid transparent;border-radius:10px}
+button:hover:not(:disabled){filter:brightness(1.13)}button:disabled{opacity:.55;cursor:wait}button.secondary{background:transparent;border-color:#715592;color:#e7d5ff}button.danger{background:#9d3450}
+#message{color:var(--danger);font-size:14px;white-space:pre-wrap}#loading,#errorState{padding:10px 0}#successState{padding:12px 0}#successState h1{color:var(--green)}
+.rule{border:0;border-top:1px solid var(--line);margin:25px 0}
+footer{padding:20px 28px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:12px}
+@media(max-width:520px){body{padding:0}main{border:0;border-radius:0;min-height:100vh}header{padding:22px}.content{padding:24px 18px}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="mark" aria-hidden="true">CF</div>
-    <div><div class="brand">Cyber<span>Forge</span></div><div class="tagline">Learn · Hack · Secure</div></div>
-  </header>
-  <div class="content">
-    <div class="eyebrow">Batch-01 · Month 02</div>
-    <section id="ready" hidden>
-      <h1>Open your enrollment portal</h1>
-      <p>Your personalized link is ready. Proceed in this browser to review the form and confirm your decision.</p>
-      <div id="choice" class="choice"><small>Selected action</small><strong id="choiceText"></strong></div>
-      <a id="openPortal" class="button" target="_self" referrerpolicy="no-referrer" rel="noreferrer">Open secure portal</a>
-      <p style="font-size:12px;margin:13px 0 0">Opening the portal does not record your decision. You must complete and submit the form.</p>
-      <details>
-        <summary>Portal not opening on your phone?</summary>
-        <p>Copy the direct portal link below. Open Chrome Incognito or Safari Private Browsing and paste it in the address bar. If you are in Gmail's built-in browser, use its menu to open in your browser first.</p>
-        <input id="directUrl" aria-label="Personalized direct portal link" readonly autocomplete="off" spellcheck="false">
-        <button id="copyLink" type="button" class="button secondary">Copy direct portal link</button>
-        <p id="copyStatus" aria-live="polite"></p>
-        <p>Keep this link private. It identifies your student record.</p>
-      </details>
-    </section>
-    <section id="invalid" hidden>
-      <h1>Use your personal invitation</h1>
-      <p>Open the Continue or Discontinue button in your CyberForge enrollment email. That link is required to access your form.</p>
-      <p>Contact the CyberForge administration if you need a new invitation.</p>
-    </section>
-    <noscript><p>Enable JavaScript in your browser, or use the direct link in your invitation email.</p></noscript>
-  </div>
-  <footer>CyberForge · Student Enrollment</footer>
+<header><div class="mark" aria-hidden="true">CF</div><div><div class="brand">Cyber<span>Forge</span></div><div class="tagline">LEARN · HACK · SECURE</div></div></header>
+<div class="content">
+ <div class="kicker">Batch-01 · Month 02</div>
+ <section id="loading" aria-live="polite"><h1>Opening your enrollment</h1><p>Verifying your personalized invitation. Please wait…</p></section>
+ <section id="errorState" hidden><h1 id="errorTitle">Unable to open enrollment</h1><p id="errorText"></p><button id="retry" type="button" class="secondary">Try again</button></section>
+ <section id="recorded" hidden><h1>Response already recorded</h1><p id="recordedName"></p><div class="notice"><h3>Current status</h3><strong id="recordedStatus"></strong></div><p>Contact the CyberForge administration if you need assistance.</p></section>
+ <form id="studentForm" hidden>
+  <h1 id="welcome"></h1><p id="studentId"></p>
+  <section id="continueSection">
+    <h2>Month 02 enrollment</h2><p>Confirm your details and take the next step in your cybersecurity training.</p>
+    <label class="field" for="name">Student name</label><input id="name" readonly>
+    <label class="field" for="discord">Discord username *</label><input id="discord" maxlength="100" autocomplete="off" placeholder="Your Discord username">
+    <div class="notice"><h3>Upcoming interview</h3><p>In our next class, one of our seniors will conduct individual interviews covering Month 01 concepts and practical skills. Please revise what you have learned.</p></div>
+  </section>
+  <section id="withdrawSection" hidden>
+    <h2 style="color:#ffb4c3">Withdrawal confirmation</h2>
+    <div class="notice warning"><h3>Important — read carefully</h3>
+      <p>Under the CyberForge withdrawal policy, discontinuing the training means:</p>
+      <ul><li>Removal from Batch-01.</li><li>Permanent loss of access to the private training Discord community.</li><li>No access to upcoming classes, labs, or private training resources.</li><li>Ineligibility for course completion certificates, final CTF awards, and completion rewards.</li></ul>
+      <p>Your account's access will be reviewed by the administration after confirmed withdrawal.</p>
+    </div>
+  </section>
+  <hr class="rule">
+  <h2>Month 01 feedback</h2>
+  <label class="field" for="rating">How would you rate the first month? *</label>
+  <select id="rating" required><option value="">Select a rating</option><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Average</option><option value="1">1 – Needs improvement</option></select>
+  <label class="field" for="review">Your honest review *</label><textarea id="review" maxlength="3000" required placeholder="What did you learn? What went well? What could we improve?"></textarea>
+  <label class="check"><input id="agree" type="checkbox" required><span id="agreementText"></span></label>
+  <button id="submit" type="submit">Confirm decision</button>
+  <button id="switchAction" type="button" class="secondary">Change decision</button>
+  <p id="message" role="alert" aria-live="polite"></p>
+  <button id="checkStatus" type="button" class="secondary" hidden>Reload and check status</button>
+ </form>
+ <section id="successState" aria-live="polite" hidden><h1 id="successTitle"></h1><p id="successText"></p><p id="emailNotice"></p></section>
+ <noscript><p>JavaScript is required to open and submit your personalized enrollment form.</p></noscript>
+</div>
+<footer>CyberForge · Student Enrollment</footer>
 </main>
 <script>
 'use strict';
-// Only this trusted destination is allowed. There is no user-controlled redirect URL.
-const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzrS4bePR5zrXVnTKdWjY5SLhSv7RzHDZoNod0mVQPXZmL6kkQxRyXg2smA9XtWvPz4/exec';
-
-function buildPortalDestination(hash) {
-  // URL fragments are available to the browser but are not sent in HTTP requests.
-  const params = new URLSearchParams(String(hash || '').replace(/^#/, ''));
-  if (params.getAll('token').length !== 1 || params.getAll('action').length !== 1) return null;
-  const token = params.get('token');
-  const action = params.get('action');
-  if (!/^(?:[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i.test(token)) return null;
-  if (action !== 'continue' && action !== 'discontinue') return null;
-  return {action, url:WEB_APP_URL + '?token=' + encodeURIComponent(token) + '&action=' + action};
+// Replace this value with your published Cloudflare Worker URL, plus /api.
+const API_URL = 'https://cyberforge-enrollment-api.cyberforge-training.workers.dev/api';
+const $=id=>document.getElementById(id);
+const TOKEN_PATTERN=/^(?:[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i;
+let token='',action='',busy=false,ready=false;
+function readInvitation(hash){
+ const p=new URLSearchParams(String(hash||'').replace(/^#/,''));
+ if(p.getAll('token').length!==1||p.getAll('action').length!==1) return null;
+ const token=p.get('token'), action=p.get('action');
+ if(!TOKEN_PATTERN.test(token)||!['continue','discontinue'].includes(action))return null;
+ return {token,action};
 }
-function start() {
-  const el = id => document.getElementById(id);
-  const result = buildPortalDestination(window.location.hash);
-  if (!result) { el('invalid').hidden = false; return; }
-  el('choiceText').textContent = result.action === 'continue' ? 'Continue my training' : 'Discontinue my training';
-  if (result.action === 'discontinue') el('choice').classList.add('withdraw');
-  el('openPortal').href = result.url;
-  el('directUrl').value = result.url;
-  el('ready').hidden = false;
-  el('copyLink').addEventListener('click', async () => {
-    try {
-      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') throw new Error('Unavailable');
-      await navigator.clipboard.writeText(result.url);
-      el('copyStatus').textContent = 'Link copied. Paste it into a private browser tab.';
-    } catch (_) {
-      el('directUrl').focus();
-      el('directUrl').select();
-      el('directUrl').setSelectionRange(0, result.url.length);
-      el('copyStatus').textContent = 'Select Copy from your phone’s text selection menu.';
-    }
-  });
+function show(id) {
+ for(const name of ['loading','errorState','recorded','studentForm','successState']) $(name).hidden=name!==id;
 }
-start();
+function fail(title,message,retry=true) {
+ $('errorTitle').textContent=title;$('errorText').textContent=message;
+ $('retry').hidden=!retry;show('errorState');
+}
+function updateDecision(){
+ const keep=action==='continue';
+ $('continueSection').hidden=!keep;$('withdrawSection').hidden=keep;
+ $('discord').required=keep;$('discord').disabled=!keep;
+ $('agreementText').textContent=keep
+  ? 'I confirm that I wish to continue my cybersecurity training with CyberForge.'
+  : 'I have read and understood the consequences. I confirm that I wish to discontinue my training.';
+ $('submit').textContent=keep?'Confirm Month 02 Enrollment':'Confirm Permanent Withdrawal';
+ $('submit').classList.toggle('danger',!keep);
+ $('switchAction').textContent=keep?'I Want to Discontinue Instead':'I Want to Continue Instead';
+}
+async function api(data) {
+ if(!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/api$/i.test(API_URL)||API_URL.includes('YOUR-WORKER'))throw new Error('The enrollment service is not configured. Contact CyberForge.');
+ const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',body:JSON.stringify(data)});
+ let result;
+ try{result=await response.json();}catch(_){throw new Error('The enrollment service returned an unexpected response. Try again later.');}
+ if(!response.ok||!result.ok){const err=new Error(result.message||'The enrollment service is temporarily unavailable.');err.code=result.code;throw err;}
+ return result;
+}
+async function load(){
+ ready=false;show('loading');
+ const invitation=readInvitation(location.hash);
+ if(!invitation){fail('Use your personal invitation','Open the Continue or Discontinue link in your CyberForge email.',false);return;}
+ token=invitation.token;action=invitation.action;
+ try {
+  const result=await api({operation:'lookup',token});
+  const s=result.student;
+  if(!s||typeof s.status!=='string'||typeof s.name!=='string'||typeof s.id!=='string')throw new Error('Unexpected enrollment response.');
+  if(s.status!=='Pending'){
+   $('recordedName').textContent='Dear '+s.name+', your decision has been received.';
+   $('recordedStatus').textContent=s.status;show('recorded');return;
+  }
+  $('welcome').textContent='Welcome, '+s.name+'!';
+  $('studentId').textContent='Student ID: '+s.id;
+  $('name').value=s.name;
+  $('discord').value=typeof s.discord==='string'?s.discord:'';
+  updateDecision();ready=true;show('studentForm');
+ }catch(err){fail('Unable to open enrollment',err.message,err.code!=='INVALID_LINK');}
+}
+function setBusy(value){
+ busy=value;$('submit').disabled=value;$('switchAction').disabled=value;
+ if(value)$('submit').textContent='Submitting…';else updateDecision();
+}
+$('switchAction').addEventListener('click',()=>{
+ if(busy||!ready)return;action=action==='continue'?'discontinue':'continue';
+ $('agree').checked=false;$('message').textContent='';updateDecision();
+});
+$('studentForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(busy||!ready)return;
+ const form={token,action,discord:action==='continue'?$('discord').value.trim():'',rating:Number($('rating').value),review:$('review').value.trim(),agree:$('agree').checked};
+ if(!form.agree||!form.review||!Number.isInteger(form.rating)||form.rating<1||form.rating>5||(action==='continue'&&!form.discord)){
+  $('message').textContent='Complete every required field and confirm your decision.';return;
+ }
+ $('message').textContent='';$('checkStatus').hidden=true;setBusy(true);
+ try {
+  const result=await api({operation:'submit',form});
+  ready=false;
+  const continued=result.status==='Pending Verification';
+  $('successTitle').textContent=continued?'Enrollment submitted!':'Withdrawal confirmed';
+  $('successText').textContent=continued?'Your Month 02 enrollment is pending verification.':'Your withdrawal has been recorded. Thank you for being part of CyberForge.';
+  $('emailNotice').textContent=result.confirmationSent?'A confirmation email has been sent.':'Your response is saved; the confirmation email could not be sent.';
+  show('successState');
+ }catch(err){
+  if(err.code==='VALIDATION_ERROR'){setBusy(false);$('message').textContent=err.message;return;}
+  // A network error can occur after the server has saved the response. Never
+  // auto-retry a submission. Reload and look up the actual stored state first.
+  $('message').textContent=err.message+' Reload to check whether your decision was recorded before trying again.';
+  $('checkStatus').hidden=false;ready=false;setBusy(false);$('submit').disabled=true;$('switchAction').disabled=true;
+ }
+});
+$('retry').addEventListener('click',()=>location.reload());
+$('checkStatus').addEventListener('click',()=>location.reload());
+window.addEventListener('hashchange',()=>location.reload());
+load();
 </script>
 </body>
 </html>
