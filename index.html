@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.workers.dev; base-uri 'none'; form-action 'none'; img-src data: blob:">
 <title>CyberForge | Month 02 Enrollment</title>
 <style>
 :root{color-scheme:dark;--bg:#100b16;--panel:#1a1223;--line:#402c54;--muted:#c2b7ce;--accent:#d5b4ff;--purple:#8b46db;--danger:#ffb4c3;--green:#a9ebcc}
@@ -24,6 +24,15 @@ input:not([type=checkbox]),select,textarea{width:100%;font:inherit;font-size:15p
 input[readonly]{color:#c4b7ce;background:#201729}textarea{resize:vertical;min-height:116px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .notice{padding:16px;border:1px solid #63428d;background:#281b38;border-radius:11px;margin:20px 0}
+.bank{margin-top:22px;padding:18px;border:1px solid #7351a0;border-radius:12px;background:#2a1d3b}
+.bank h3{color:#dfc9ff;font-size:16px}
+.bank dl{margin:14px 0 0}.bank dt{color:var(--muted);font-size:12px;font-weight:650;margin-top:12px}
+.bank dd{margin:4px 0;font-weight:650;overflow-wrap:anywhere;user-select:text}
+.bank .number{font-family:ui-monospace,Consolas,monospace;font-size:15px;letter-spacing:.2px}
+.copyRow{display:flex;gap:8px;flex-wrap:wrap}.copyRow button{width:auto;flex:1;font-size:12px;padding:10px 8px;margin-top:12px}
+#copyStatus,#proofStatus{font-size:13px;margin:10px 0 0}
+#proofPreview{display:block;width:100%;max-height:280px;object-fit:contain;background:#130f19;border-radius:10px;border:1px solid var(--line);margin-top:12px}
+input[type=file]{white-space:normal;overflow:hidden}
 .warning{background:#34202a;border-color:#90576e}.warning h3{color:var(--danger)}
 .check{display:flex;gap:11px;align-items:flex-start;margin:22px 0 8px}.check input{flex-shrink:0;width:19px;height:19px;accent-color:var(--purple);margin:4px 0}
 button{display:block;width:100%;margin:12px 0 0;padding:14px 16px;background:#7939cf;color:white;font:700 15px/1.35 system-ui,sans-serif;cursor:pointer;border:1px solid transparent;border-radius:10px}
@@ -48,6 +57,24 @@ footer{padding:20px 28px;border-top:1px solid var(--line);color:var(--muted);tex
     <h2>Month 02 enrollment</h2><p>Confirm your details and take the next step in your cybersecurity training.</p>
     <label class="field" for="name">Student name</label><input id="name" readonly>
     <label class="field" for="discord">Discord username *</label><input id="discord" maxlength="100" autocomplete="off" placeholder="Your Discord username">
+    <section class="bank" aria-labelledby="paymentHeading">
+      <h3 id="paymentHeading">Bank transfer details</h3>
+      <p>Transfer your Month 02 training fee to the account below, then upload the payment receipt.</p>
+      <dl>
+        <dt>Account title</dt><dd id="accountTitle"></dd>
+        <dt>Bank &amp; branch</dt><dd id="bankName"></dd>
+        <dt>Account number</dt><dd class="number" id="accountNumber"></dd>
+        <dt>IBAN</dt><dd class="number" id="iban"></dd>
+      </dl>
+      <div class="copyRow"><button type="button" class="secondary" id="copyAccount">Copy account number</button><button type="button" class="secondary" id="copyIban">Copy IBAN</button></div>
+      <p id="copyStatus" aria-live="polite"></p>
+    </section>
+    <label class="field" for="paymentFile">Payment proof image *</label>
+    <input id="paymentFile" type="file" accept="image/jpeg,image/png,image/webp" required>
+    <p style="font-size:13px">Choose a clear JPG, PNG or WebP receipt. Large images are reduced to fit the 1 MB upload limit. Make sure the transaction details are readable.</p>
+    <img id="proofPreview" alt="Preview of your selected payment receipt" hidden>
+    <p id="proofStatus" aria-live="polite"></p>
+    <p style="font-size:12px">Your receipt is sent via Cloudflare and stored in a private Google Drive folder for manual verification. Upload only the necessary transaction proof; hide unrelated information.</p>
     <div class="notice"><h3>Upcoming interview</h3><p>In our next class, one of our seniors will conduct individual interviews covering Month 01 concepts and practical skills. Please revise what you have learned.</p></div>
   </section>
   <section id="withdrawSection" hidden>
@@ -81,6 +108,9 @@ const API_URL = 'https://cyberforge-enrollment-api.cyberforge-training.workers.d
 const $=id=>document.getElementById(id);
 const TOKEN_PATTERN=/^(?:[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i;
 let token='',action='',busy=false,ready=false;
+let paymentProof=null,uploading=false,selectionId=0;
+const MAX_PROOF_BYTES=1024*1024;
+const SUPPORTED_TYPES=['image/jpeg','image/png','image/webp'];
 function readInvitation(hash){
  const p=new URLSearchParams(String(hash||'').replace(/^#/,''));
  if(p.getAll('token').length!==1||p.getAll('action').length!==1) return null;
@@ -95,12 +125,64 @@ function fail(title,message,retry=true) {
  $('errorTitle').textContent=title;$('errorText').textContent=message;
  $('retry').hidden=!retry;show('errorState');
 }
+function showBank(payment){
+ if(!payment||!['accountTitle','bank','accountNumber','iban'].every(k=>typeof payment[k]==='string'))throw new Error('Payment information is unavailable. Contact CyberForge.');
+ $('accountTitle').textContent=payment.accountTitle;$('bankName').textContent=payment.bank;
+ $('accountNumber').textContent=payment.accountNumber;$('iban').textContent=payment.iban;
+}
+async function copyBankField(id){
+ try{if(!navigator.clipboard)throw Error('Unavailable');await navigator.clipboard.writeText($(id).textContent);$('copyStatus').textContent='Copied to clipboard.';}
+ catch(_){$('copyStatus').textContent='Select and copy the number manually.';}
+}
+function resetProof(){
+ selectionId++;paymentProof=null;uploading=false;$('paymentFile').value='';
+ $('proofPreview').hidden=true;$('proofPreview').removeAttribute('src');$('proofStatus').textContent='';
+}
+function readDataUrl(blob){
+ return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('Unable to read this image.'));reader.readAsDataURL(blob);});
+}
+async function reduceImage(file){
+ if(file.size<=MAX_PROOF_BYTES)return file;
+ if(file.size>15*1024*1024)throw Error('Choose a smaller image (maximum 15 MB before processing).');
+ const objectUrl=URL.createObjectURL(file);
+ try{
+  const image=new Image();
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error('Unable to open this image. Choose a JPG, PNG or WebP screenshot.'));image.src=objectUrl;});
+  const canvas=document.createElement('canvas');
+  for(const maxSide of [2000,1600,1200]){
+   const scale=Math.min(1,maxSide/Math.max(image.naturalWidth,image.naturalHeight));
+   canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image processing is unavailable.');
+   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   const reduced=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.85));
+   if(reduced&&reduced.size<=MAX_PROOF_BYTES)return reduced;
+  }
+  throw Error('Image is too large. Crop to the transaction details or choose a smaller screenshot.');
+ }finally{URL.revokeObjectURL(objectUrl);}
+}
+async function selectProof(){
+ const id=++selectionId;paymentProof=null;$('proofPreview').hidden=true;$('proofPreview').removeAttribute('src');
+ const file=$('paymentFile').files[0];if(!file){uploading=false;$('proofStatus').textContent='';return;}
+ uploading=true;$('proofStatus').textContent='Preparing your payment image…';
+ try{
+  if(!SUPPORTED_TYPES.includes(file.type))throw Error('Only JPG, PNG and WebP images are accepted.');
+  const blob=await reduceImage(file);const data=await readDataUrl(blob);
+  if(id!==selectionId)return;
+  const prefix='data:'+blob.type+';base64,';
+  if(!data.startsWith(prefix))throw Error('Unable to read this image format.');
+  paymentProof={mimeType:blob.type,base64:data.slice(prefix.length)};
+  $('proofPreview').src=data;$('proofPreview').hidden=false;
+  $('proofStatus').textContent='Image ready. Review the preview before submitting.';
+ }catch(err){if(id!==selectionId)return;paymentProof=null;$('paymentFile').value='';$('proofStatus').textContent=err.message;}
+ finally{if(id===selectionId)uploading=false;}
+}
 function updateDecision(){
  const keep=action==='continue';
  $('continueSection').hidden=!keep;$('withdrawSection').hidden=keep;
  $('discord').required=keep;$('discord').disabled=!keep;
+ $('paymentFile').required=keep;$('paymentFile').disabled=!keep;
  $('agreementText').textContent=keep
-  ? 'I confirm that I wish to continue my cybersecurity training with CyberForge.'
+  ? 'I confirm that I wish to continue my cybersecurity training with CyberForge and have uploaded the correct payment proof.'
   : 'I have read and understood the consequences. I confirm that I wish to discontinue my training.';
  $('submit').textContent=keep?'Confirm Month 02 Enrollment':'Confirm Permanent Withdrawal';
  $('submit').classList.toggle('danger',!keep);
@@ -131,15 +213,17 @@ async function load(){
   $('studentId').textContent='Student ID: '+s.id;
   $('name').value=s.name;
   $('discord').value=typeof s.discord==='string'?s.discord:'';
+  showBank(s.payment);
   updateDecision();ready=true;show('studentForm');
  }catch(err){fail('Unable to open enrollment',err.message,err.code!=='INVALID_LINK');}
 }
 function setBusy(value){
- busy=value;$('submit').disabled=value;$('switchAction').disabled=value;
+ busy=value;$('submit').disabled=value;$('switchAction').disabled=value;$('paymentFile').disabled=value||action!=='continue';
  if(value)$('submit').textContent='Submitting…';else updateDecision();
 }
 $('switchAction').addEventListener('click',()=>{
  if(busy||!ready)return;action=action==='continue'?'discontinue':'continue';
+ if(action==='discontinue')resetProof();
  $('agree').checked=false;$('message').textContent='';updateDecision();
 });
 $('studentForm').addEventListener('submit',async event=>{
@@ -148,23 +232,31 @@ $('studentForm').addEventListener('submit',async event=>{
  if(!form.agree||!form.review||!Number.isInteger(form.rating)||form.rating<1||form.rating>5||(action==='continue'&&!form.discord)){
   $('message').textContent='Complete every required field and confirm your decision.';return;
  }
+ if(action==='continue'){
+  if(uploading){$('message').textContent='Please wait until the payment image is ready.';return;}
+  if(!paymentProof){$('message').textContent='Please upload your payment receipt before continuing.';return;}
+  form.proof=paymentProof;
+ }
  $('message').textContent='';$('checkStatus').hidden=true;setBusy(true);
  try {
   const result=await api({operation:'submit',form});
   ready=false;
   const continued=result.status==='Pending Verification';
   $('successTitle').textContent=continued?'Enrollment submitted!':'Withdrawal confirmed';
-  $('successText').textContent=continued?'Your Month 02 enrollment is pending verification.':'Your withdrawal has been recorded. Thank you for being part of CyberForge.';
+  $('successText').textContent=continued?'Your Month 02 enrollment and payment proof have been received. Your payment is pending manual verification.':'Your withdrawal has been recorded. Thank you for being part of CyberForge.';
   $('emailNotice').textContent=result.confirmationSent?'A confirmation email has been sent.':'Your response is saved; the confirmation email could not be sent.';
-  show('successState');
+  resetProof();show('successState');
  }catch(err){
-  if(err.code==='VALIDATION_ERROR'){setBusy(false);$('message').textContent=err.message;return;}
+  if(err.code==='VALIDATION_ERROR'||err.code==='PROOF_REQUIRED'){setBusy(false);$('message').textContent=err.message;return;}
   // A network error can occur after the server has saved the response. Never
   // auto-retry a submission. Reload and look up the actual stored state first.
   $('message').textContent=err.message+' Reload to check whether your decision was recorded before trying again.';
   $('checkStatus').hidden=false;ready=false;setBusy(false);$('submit').disabled=true;$('switchAction').disabled=true;
  }
 });
+$('paymentFile').addEventListener('change',selectProof);
+$('copyAccount').addEventListener('click',()=>copyBankField('accountNumber'));
+$('copyIban').addEventListener('click',()=>copyBankField('iban'));
 $('retry').addEventListener('click',()=>location.reload());
 $('checkStatus').addEventListener('click',()=>location.reload());
 window.addEventListener('hashchange',()=>location.reload());
