@@ -54,6 +54,7 @@ footer{padding:20px 28px;border-top:1px solid var(--line);color:var(--muted);tex
 .confirmation-card #emailNotice{font-size:13px;margin-bottom:0;color:#d2c4e3}
 @media(max-width:520px){.confirmation-card{padding:22px 17px}.confirmation-logo{width:min(205px,85%)}}
 .mark-emblem{display:block;object-fit:cover;object-position:center;overflow:hidden;padding:0;}
+.status-box.verified{background:#1e463e;border-color:#4fa88c;color:#b3f2d6}
 </style>
 </head>
 <body>
@@ -233,6 +234,18 @@ async function load(){
   const result=await api({operation:'lookup',token});
   const s=result.student;
   if(!s||typeof s.status!=='string'||typeof s.name!=='string'||typeof s.id!=='string')throw new Error('Unexpected enrollment response.');
+  if(s.status==='Payment Verified'){
+   $('successTitle').textContent='Payment verified!';
+   $('successText').textContent='Dear '+s.name+', your Month 02 payment has been verified by CyberForge. Your enrollment is confirmed.';
+   $('successStatus').textContent='Enrollment confirmed';
+   $('successStatus').classList.toggle('verified',true);
+   $('successStatus').classList.toggle('withdrawn',false);
+   $('emailNotice').textContent='Welcome to Month 02. Keep learning, practicing and securing.';
+   show('successState');
+   if(typeof $('successTitle').focus==='function')$('successTitle').focus({preventScroll:true});
+   if(typeof window.scrollTo==='function')window.scrollTo(0,0);
+   return;
+  }
   if(s.status!=='Pending'){
    $('recordedName').textContent='Dear '+s.name+', your decision has been received.';
    $('recordedStatus').textContent=s.status;show('recorded');return;
@@ -274,6 +287,7 @@ $('studentForm').addEventListener('submit',async event=>{
   $('successText').textContent=continued?'Your Month 02 enrollment and payment proof have been received. Your payment is pending manual verification.':'Your withdrawal has been recorded. Thank you for being part of CyberForge.';
   $('successStatus').textContent=continued?'Payment pending verification':'Discontinued';
   $('successStatus').classList.toggle('withdrawn',!continued);
+  $('successStatus').classList.toggle('verified',false);
   $('emailNotice').textContent=result.confirmationSent?'A confirmation email has been sent.':'Your response is saved; the confirmation email could not be sent.';
   resetProof();show('successState');
   if(typeof $('successTitle').focus==='function')$('successTitle').focus({preventScroll:true});
